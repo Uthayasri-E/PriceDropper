@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved Deals &amp; Comparator — PriceDropper</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="deals">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">%</span>
+        <span class="brand-text">Price<strong>Dropper</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Calculator</a>
+        <a href="deals.html" class="nav-link active">
+          Saved Deals <span id="navDealsCount" class="nav-badge">0</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <label for="currencySelect" class="sr-only">Currency</label>
+        <select id="currencySelect" class="currency-select" title="Select Currency">
+          <option value="₹">₹ INR</option>
+          <option value="$">$ USD</option>
+          <option value="€">€ EUR</option>
+          <option value="£">£ GBP</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="hero-intro">
+      <h1>Saved Deals &amp; Deal Comparator</h1>
+      <p>Track your total shopping savings and compare two offers side by side.</p>
+    </section>
+
+    <section class="kpi-grid" aria-label="Savings Summary">
+      <div class="card kpi-card">
+        <span class="kpi-label">Saved Items</span>
+        <strong id="kpiTotalItems" class="kpi-value">0</strong>
+      </div>
+      <div class="card kpi-card">
+        <span class="kpi-label">Total Money Saved</span>
+        <strong id="kpiTotalSaved" class="kpi-value text-success">₹0.00</strong>
+      </div>
+      <div class="card kpi-card">
+        <span class="kpi-label">Average Discount</span>
+        <strong id="kpiAvgDiscount" class="kpi-value">0%</strong>
+      </div>
+    </section>
+
+    <section class="card comparator-card" aria-labelledby="compareTitle">
+      <div class="card-header">
+        <h2 id="compareTitle">Quick Deal A vs. Deal B Comparator</h2>
+        <span id="winnerBadge" class="pill-badge">Enter two offers to compare</span>
+      </div>
+
+      <div class="compare-grid">
+        <div id="dealACard" class="compare-box">
+          <h3>Offer A</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="compPriceA">Price (<span class="currency-symbol">₹</span>)</label>
+              <input type="number" id="compPriceA" placeholder="1000" min="0" step="any" />
+            </div>
+            <div class="form-group">
+              <label for="compDiscA">Discount (%)</label>
+              <input type="number" id="compDiscA" placeholder="20" min="0" max="100" step="any" />
+            </div>
+          </div>
+          <div class="compare-stats">
+            <span>Final: <strong id="compFinalA">₹0.00</strong></span>
+            <span>Save: <strong id="compSaveA" class="text-success">₹0.00</strong></span>
+          </div>
+        </div>
+
+        <div id="dealBCard" class="compare-box">
+          <h3>Offer B</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="compPriceB">Price (<span class="currency-symbol">₹</span>)</label>
+              <input type="number" id="compPriceB" placeholder="950" min="0" step="any" />
+            </div>
+            <div class="form-group">
+              <label for="compDiscB">Discount (%)</label>
+              <input type="number" id="compDiscB" placeholder="15" min="0" max="100" step="any" />
+            </div>
+          </div>
+          <div class="compare-stats">
+            <span>Final: <strong id="compFinalB">₹0.00</strong></span>
+            <span>Save: <strong id="compSaveB" class="text-success">₹0.00</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card history-card" aria-labelledby="historyTitle">
+      <div class="card-header">
+        <h2 id="historyTitle">Saved Calculations</h2>
+        <button type="button" id="clearHistoryBtn" class="btn btn-danger-ghost btn-sm">
+          Clear All History
+        </button>
+      </div>
+
+      <div id="emptyDealsState" class="empty-state">
+        <p>No saved deals yet. Calculate an item on the Calculator page and click <strong>Save to Deals</strong>.</p>
+        <a href="index.html" class="btn btn-primary">Go to Calculator</a>
+      </div>
+
+      <div id="dealsList" class="deals-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>PriceDropper &bull; Built with HTML, Responsive CSS &amp; Vanilla JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -3,305 +3,214 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PriceDropper - Smart Discount Calculator</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #eef2ff, #f8fafc);
-      color: #0f172a;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .calculator-card {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 28px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-      border: 1px solid #e2e8f0;
-    }
-
-    header {
-      margin-bottom: 22px;
-      text-align: center;
-    }
-
-    header h1 {
-      font-size: 1.75rem;
-      color: #1d4ed8;
-      margin-bottom: 4px;
-    }
-
-    header p {
-      font-size: 0.95rem;
-      color: #64748b;
-    }
-
-    .input-group {
-      margin-bottom: 16px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #334155;
-    }
-
-    input[type="number"] {
-      width: 100%;
-      padding: 11px 14px;
-      font-size: 1rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    input[type="number"]:focus {
-      outline: none;
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
-
-    .button-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    button {
-      flex: 1;
-      padding: 11px 16px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      background-color: #2563eb;
-      color: #ffffff;
-      transition: background-color 0.2s, transform 0.05s;
-    }
-
-    button:hover {
-      background-color: #1d4ed8;
-    }
-
-    button:active {
-      transform: scale(0.99);
-    }
-
-    button.secondary-btn {
-      background-color: #e2e8f0;
-      color: #334155;
-      flex: 0.45;
-    }
-
-    button.secondary-btn:hover {
-      background-color: #cbd5e1;
-    }
-
-    .error-message {
-      margin-top: 14px;
-      font-size: 0.88rem;
-      color: #dc2626;
-      min-height: 20px;
-    }
-
-    .result-box {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 10px;
-      background-color: #f1f5f9;
-      border: 1px solid #e2e8f0;
-    }
-
-    .result-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.95rem;
-      margin-bottom: 8px;
-    }
-
-    .result-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .result-row.total {
-      padding-top: 10px;
-      border-top: 1px solid #cbd5e1;
-      font-size: 1.1rem;
-      color: #0f172a;
-    }
-
-    .result-row.total strong {
-      color: #15803d;
-    }
-
-    .hidden {
-      display: none;
-    }
-  </style>
+  <title>PriceDropper — Smart Discount Calculator</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <main class="calculator-card">
-    <header>
-      <h1>PriceDropper</h1>
-      <p>Smart Discount Calculator</p>
-    </header>
+<body data-page="calculator">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">%</span>
+        <span class="brand-text">Price<strong>Dropper</strong></span>
+      </a>
 
-    <form id="discountForm" novalidate>
-      <div class="input-group">
-        <label for="originalPrice">Original Price</label>
-        <input
-          type="number"
-          id="originalPrice"
-          name="originalPrice"
-          placeholder="e.g., 1200"
-          step="any"
-          min="0"
-          required
-        />
-      </div>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">Calculator</a>
+        <a href="deals.html" class="nav-link">
+          Saved Deals <span id="navDealsCount" class="nav-badge">0</span>
+        </a>
+      </nav>
 
-      <div class="input-group">
-        <label for="discountPercent">Discount (%)</label>
-        <input
-          type="number"
-          id="discountPercent"
-          name="discountPercent"
-          placeholder="e.g., 25"
-          step="any"
-          min="0"
-          max="100"
-          required
-        />
+      <div class="header-actions">
+        <label for="currencySelect" class="sr-only">Currency</label>
+        <select id="currencySelect" class="currency-select" title="Select Currency">
+          <option value="₹">₹ INR</option>
+          <option value="$">$ USD</option>
+          <option value="€">€ EUR</option>
+          <option value="£">£ GBP</option>
+        </select>
       </div>
+    </div>
+  </header>
 
-      <div class="button-row">
-        <button type="submit" id="calculateBtn">Calculate</button>
-        <button type="button" id="resetBtn" class="secondary-btn">Clear</button>
-      </div>
-    </form>
-
-    <p id="errorMessage" class="error-message" role="alert" aria-live="polite"></p>
-
-    <section id="resultBox" class="result-box hidden" aria-live="polite">
-      <div class="result-row">
-        <span>You Save:</span>
-        <strong id="savedAmount">0.00</strong>
-      </div>
-      <div class="result-row total">
-        <span>Final Price:</span>
-        <strong id="finalPrice">0.00</strong>
-      </div>
+  <main class="container page-main">
+    <section class="hero-intro">
+      <h1>Smart Discount &amp; Savings Calculator</h1>
+      <p>Calculate exact savings, final payable price, stacked coupons, and tax in seconds.</p>
     </section>
+
+    <div class="calc-grid">
+      <section class="card form-card" aria-labelledby="calcFormTitle">
+        <div class="card-header">
+          <h2 id="calcFormTitle">Enter Item Details</h2>
+          <button type="button" id="clearBtn" class="btn btn-ghost btn-sm">Clear</button>
+        </div>
+
+        <form id="discountForm" novalidate>
+          <div class="form-group">
+            <label for="itemName">Item Name <span class="optional">(optional)</span></label>
+            <input
+              type="text"
+              id="itemName"
+              placeholder="e.g., Wireless Headphones"
+              maxlength="50"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="originalPrice">Original Price (<span class="currency-symbol">₹</span>)</label>
+              <input
+                type="number"
+                id="originalPrice"
+                placeholder="1000"
+                min="0"
+                step="any"
+                required
+              />
+              <small id="priceError" class="error-msg" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="discountPercent">Discount (%)</label>
+              <input
+                type="number"
+                id="discountPercent"
+                placeholder="20"
+                min="0"
+                max="100"
+                step="any"
+                required
+              />
+              <small id="discountError" class="error-msg" aria-live="polite"></small>
+            </div>
+          </div>
+
+          <div class="quick-chips" aria-label="Quick discount percentages">
+            <span class="chips-label">Quick Off:</span>
+            <button type="button" class="chip" data-discount="10">10%</button>
+            <button type="button" class="chip" data-discount="15">15%</button>
+            <button type="button" class="chip" data-discount="25">25%</button>
+            <button type="button" class="chip" data-discount="50">50%</button>
+            <button type="button" class="chip" data-discount="75">75%</button>
+          </div>
+
+          <div class="advanced-toggle-wrap">
+            <button
+              type="button"
+              id="toggleAdvancedBtn"
+              class="link-toggle"
+              aria-expanded="false"
+            >
+              + Add Extra Coupon or Sales Tax / GST
+            </button>
+          </div>
+
+          <div id="advancedFields" class="advanced-fields hidden">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="extraCoupon">Extra Coupon (%)</label>
+                <input
+                  type="number"
+                  id="extraCoupon"
+                  placeholder="0"
+                  min="0"
+                  max="100"
+                  step="any"
+                />
+                <small id="couponError" class="error-msg" aria-live="polite"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="taxPercent">Tax / GST (%)</label>
+                <input
+                  type="number"
+                  id="taxPercent"
+                  placeholder="0"
+                  min="0"
+                  max="100"
+                  step="any"
+                />
+                <small id="taxError" class="error-msg" aria-live="polite"></small>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block">Calculate Savings</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card result-card" aria-labelledby="resultTitle">
+        <div class="card-header">
+          <h2 id="resultTitle">Price Breakdown</h2>
+          <span id="effectiveBadge" class="pill-badge">0% Effective Off</span>
+        </div>
+
+        <div class="highlight-metrics">
+          <div class="metric-box savings-box">
+            <span class="metric-label">Total Savings</span>
+            <strong id="savingsOutput" class="metric-value text-success">₹0.00</strong>
+          </div>
+          <div class="metric-box final-box">
+            <span class="metric-label">Final Price</span>
+            <strong id="finalPriceOutput" class="metric-value">₹0.00</strong>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span id="payRatioLabel">You Pay: 100%</span>
+            <span id="saveRatioLabel">You Save: 0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="savingsBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <ul class="receipt-list">
+          <li>
+            <span>Original Price</span>
+            <span id="receiptOriginal">₹0.00</span>
+          </li>
+          <li>
+            <span>Primary Discount</span>
+            <span id="receiptPrimaryDiscount" class="text-success">-₹0.00</span>
+          </li>
+          <li id="receiptCouponRow" class="hidden">
+            <span>Extra Coupon Discount</span>
+            <span id="receiptCouponDiscount" class="text-success">-₹0.00</span>
+          </li>
+          <li id="receiptTaxRow" class="hidden">
+            <span>Estimated Tax / GST</span>
+            <span id="receiptTaxAmount">+₹0.00</span>
+          </li>
+          <li class="receipt-total">
+            <span>Total Payable</span>
+            <strong id="receiptFinalTotal">₹0.00</strong>
+          </li>
+        </ul>
+
+        <div class="result-actions">
+          <button type="button" id="saveDealBtn" class="btn btn-secondary btn-block">
+            Save to Deals
+          </button>
+          <a href="deals.html" class="btn btn-outline btn-block">
+            View &amp; Compare Saved Deals &rarr;
+          </a>
+        </div>
+        <p id="saveFeedback" class="feedback-msg" aria-live="polite"></p>
+      </section>
+    </div>
   </main>
 
-  <script>
-    const form = document.getElementById("discountForm");
-    const priceInput = document.getElementById("originalPrice");
-    const discountInput = document.getElementById("discountPercent");
-    const resetBtn = document.getElementById("resetBtn");
-    const errorMessage = document.getElementById("errorMessage");
-    const resultBox = document.getElementById("resultBox");
-    const savedAmountEl = document.getElementById("savedAmount");
-    const finalPriceEl = document.getElementById("finalPrice");
+  <footer class="site-footer">
+    <div class="container">
+      <p>PriceDropper &bull; Built with HTML, Responsive CSS &amp; Vanilla JavaScript</p>
+    </div>
+  </footer>
 
-    function validateInputs(rawPrice, rawDiscount) {
-      if (rawPrice.trim() === "" || rawDiscount.trim() === "") {
-        return "Please enter both the original price and discount percentage.";
-      }
-
-      const price = Number(rawPrice);
-      const discount = Number(rawDiscount);
-
-      if (!Number.isFinite(price) || !Number.isFinite(discount)) {
-        return "Please enter valid numeric values only.";
-      }
-
-      if (price < 0) {
-        return "Original price cannot be negative.";
-      }
-
-      if (discount < 0 || discount > 100) {
-        return "Discount percentage must be between 0 and 100.";
-      }
-
-      return null;
-    }
-
-    function calculateDiscount(price, discountPercent) {
-      const savedAmount = (price * discountPercent) / 100;
-      const finalPrice = price - savedAmount;
-      return { savedAmount, finalPrice };
-    }
-
-    function formatNumber(value) {
-      return value.toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      });
-    }
-
-    function showError(message) {
-      errorMessage.textContent = message;
-      resultBox.classList.add("hidden");
-    }
-
-    function clearFeedback() {
-      errorMessage.textContent = "";
-    }
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      const rawPrice = priceInput.value;
-      const rawDiscount = discountInput.value;
-
-      const validationError = validateInputs(rawPrice, rawDiscount);
-      if (validationError) {
-        showError(validationError);
-        return;
-      }
-
-      clearFeedback();
-      const { savedAmount, finalPrice } = calculateDiscount(
-        Number(rawPrice),
-        Number(rawDiscount)
-      );
-
-      savedAmountEl.textContent = formatNumber(savedAmount);
-      finalPriceEl.textContent = formatNumber(finalPrice);
-      resultBox.classList.remove("hidden");
-    });
-
-    [priceInput, discountInput].forEach((input) => {
-      input.addEventListener("input", () => {
-        if (errorMessage.textContent) {
-          clearFeedback();
-        }
-      });
-    });
-
-    resetBtn.addEventListener("click", () => {
-      form.reset();
-      clearFeedback();
-      resultBox.classList.add("hidden");
-      priceInput.focus();
-    });
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
